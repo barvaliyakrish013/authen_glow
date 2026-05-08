@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand */
+    --background: 30 40% 98%;          /* cream */
+    --foreground: 340 15% 12%;         /* deep charcoal-berry */
+
+    --card: 0 0% 100%;
+    --card-foreground: 340 15% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 340 15% 12%;
+
+    --primary: 342 60% 30%;            /* deep berry */
+    --primary-foreground: 30 40% 98%;
+    --primary-glow: 342 70% 50%;
+
+    --secondary: 18 55% 95%;           /* soft blush */
+    --secondary-foreground: 342 60% 30%;
+
+    --muted: 25 30% 94%;
+    --muted-foreground: 340 8% 42%;
+
+    --accent: 14 80% 90%;              /* peachy accent */
+    --accent-foreground: 342 60% 30%;
+
+    --destructive: 358 70% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 25% 90%;
+    --input: 25 25% 92%;
+    --ring: 342 60% 30%;
+
+    --radius: 1.25rem;
+
+    /* Verdict colors */
+    --verdict-real: 152 55% 42%;
+    --verdict-real-soft: 152 60% 94%;
+    --verdict-fake: 358 72% 54%;
+    --verdict-fake-soft: 358 75% 95%;
+    --verdict-suspect: 35 92% 52%;
+    --verdict-suspect-soft: 38 95% 94%;
+
+    --gold: 38 55% 55%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(18 55% 95%) 0%, hsl(30 40% 98%) 50%, hsl(14 80% 92%) 100%);
+    --gradient-berry: linear-gradient(135deg, hsl(342 60% 30%) 0%, hsl(342 70% 45%) 100%);
+    --gradient-real: linear-gradient(135deg, hsl(152 55% 42%) 0%, hsl(160 60% 50%) 100%);
+    --gradient-fake: linear-gradient(135deg, hsl(358 72% 54%) 0%, hsl(345 80% 60%) 100%);
+    --gradient-suspect: linear-gradient(135deg, hsl(35 92% 52%) 0%, hsl(28 95% 60%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(18 55% 98%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(342 30% 30% / 0.08);
+    --shadow-card: 0 8px 30px -10px hsl(342 30% 25% / 0.12);
+    --shadow-glow: 0 12px 40px -12px hsl(342 70% 45% / 0.35);
+    --shadow-verdict: 0 20px 50px -15px hsl(342 40% 25% / 0.25);
+
+    /* Motion */
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4 { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Fraunces', Georgia, serif; }
+  .bg-hero { background: var(--gradient-hero); }
+  .bg-berry { background: var(--gradient-berry); }
+  .bg-real { background: var(--gradient-real); }
+  .bg-fake { background: var(--gradient-fake); }
+  .bg-suspect { background: var(--gradient-suspect); }
+  .bg-card-soft { background: var(--gradient-card); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-verdict { box-shadow: var(--shadow-verdict); }
+  .text-gold { color: hsl(var(--gold)); }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ring-fill {
+  from { stroke-dashoffset: 339.292; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-fade-up { animation: fade-up 0.6s var(--ease-out-soft) both; }
+.animate-ring { animation: ring-fill 1.4s var(--ease-out-soft) both; }

@@ -18,7 +18,7 @@ const PageHeader = ({ title, showShare, transparent }: Props) => {
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
-      {title && <h1 className="text-base font-semibold font-display">{title}</h1>}
+      {title && <h1 className="select-none pointer-events-none text-[17px] font-normal tracking-[0.04em] text-[#1A1A2E] [font-family:var(--font-ui)]">{title}</h1>}
       {showShare ? (
         <button className="w-10 h-10 rounded-full bg-card shadow-soft flex items-center justify-center" aria-label="Share">
           <Share2 className="w-4 h-4" />

@@ -6,6 +6,23 @@
 
 @layer base {
   :root {
+    --font-display: 'Cormorant Garamond', serif;
+    --font-ui: 'Jost', sans-serif;
+
+    /* Centralized theme tokens */
+    --color-primary: #C9956C;
+    --color-primary-dark: #A0735A;
+    --color-background: #FDF8F5;
+    --color-surface: #F0E6D3;
+    --color-text-primary: #1A1A2E;
+    --color-textPrimary: var(--color-text-primary);
+    --color-text-secondary: #7A7A8C;
+    --color-textSecondary: var(--color-text-secondary);
+    --color-success: #2ECC71;
+    --color-danger: #E74C3C;
+    --color-warning: #F7C948;
+    --color-border: #E8DDD3;
+
     /* Brand */
     --background: 30 40% 98%;          /* cream */
     --foreground: 340 15% 12%;         /* deep charcoal-berry */
@@ -70,10 +87,45 @@
   html, body, #root { height: 100%; }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    color: var(--color-textPrimary);
+    background: var(--color-background);
     -webkit-font-smoothing: antialiased;
   }
-  h1,h2,h3,h4 { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  h3 {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  p {
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .caption {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-textSecondary);
+  }
 }
 
 @layer utilities {
@@ -106,3 +158,56 @@
 }
 .animate-fade-up { animation: fade-up 0.6s var(--ease-out-soft) both; }
 .animate-ring { animation: ring-fill 1.4s var(--ease-out-soft) both; }
+
+/* AuthenGlow — global weight guard */
+strong, b {
+  font-weight: 500;
+}
+
+button {
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+}
+
+/* Utility class for any caption / metadata text */
+.caption, .meta, .label-sm {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7A7A8C;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, label, li {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+/* Allow selection only where needed */
+input, textarea, [data-selectable] {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+/* Clickable elements */
+button, a, [role="button"] {
+  cursor: pointer;
+}
+
+[class*="avatar"], [class*="Avatar"], [class*="initial"], [class*="Initial"] {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}

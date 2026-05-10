@@ -94,8 +94,9 @@ const Community = () => {
       <div className="px-5 mt-6 flex items-center justify-between">
         <h3 className="text-base font-display font-semibold">Latest from the community</h3>
         {user ? (
-          <button onClick={() => setComposerOpen(true)} className="inline-flex items-center gap-1 text-xs font-semibold text-primary-foreground bg-berry rounded-full px-3 py-1.5 shadow-glow">
-            <Plus className="w-3 h-3" /> Post
+          <button onClick={() => setComposerOpen(true)} className="inline-flex items-center gap-1 text-xs font-semibold text-primary-foreground bg-berry rounded-full px-3 py-1.5 shadow-glow cursor-pointer select-none [webkit-user-select:none]">
+            <span className="cursor-pointer select-none [webkit-user-select:none]"><Plus className="w-3 h-3" /></span>
+            <span className="cursor-pointer select-none [webkit-user-select:none]">Post</span>
           </button>
         ) : (
           <Link to="/auth" className="text-xs font-semibold text-primary">Join to post →</Link>

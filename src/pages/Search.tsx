@@ -11,7 +11,7 @@ const results = [
   { name: "Color Riche 350", brand: "L'Oréal", price: "₹950", verdict: "real", score: 88 },
 ];
 
-const chip = (v: string) => v === "real" ? "bg-verdict-real-soft text-verdict-real" : v === "fake" ? "bg-verdict-fake-soft text-verdict-fake" : "bg-verdict-suspect-soft text-verdict-suspect";
+const chip = (v: string) => v === "real" ? "text-verdict-real" : v === "fake" ? "text-verdict-fake" : "text-verdict-suspect";
 
 const Search = () => {
   return (
@@ -34,7 +34,7 @@ const Search = () => {
       </div>
 
       <div className="px-5 mt-5">
-        <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3">{results.length} results</p>
+        <p className="font-ui text-[11px] font-normal uppercase tracking-[0.1em] text-[#7A7A8C] mb-3">{results.length} results</p>
         <div className="space-y-3">
           {results.map((p) => (
             <Link key={p.name} to="/product" className="flex items-center gap-3 p-3 rounded-2xl bg-card shadow-soft">
@@ -42,11 +42,11 @@ const Search = () => {
                 <img src={productImg} alt={p.name} loading="lazy" className="w-full h-full object-cover" width={800} height={800} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold truncate">{p.name}</p>
-                <p className="text-xs text-muted-foreground">{p.brand}</p>
-                <p className="text-xs font-semibold text-primary mt-1">{p.price}</p>
+                <p className="truncate font-ui text-[15px] font-normal text-[#1A1A2E] tracking-[0.01em]">{p.name}</p>
+                <p className="font-ui text-[11px] font-normal uppercase tracking-[0.08em] text-[#7A7A8C]">{p.brand}</p>
+                <p className="mt-1 font-ui text-[12px] font-light text-[#7A7A8C] tracking-[0.02em]">{p.price}</p>
               </div>
-              <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${chip(p.verdict)}`}>{p.score}</span>
+              <span className={`font-display text-[17px] font-medium ${chip(p.verdict)}`}>{p.score}</span>
             </Link>
           ))}
         </div>

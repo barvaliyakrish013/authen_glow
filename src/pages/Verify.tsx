@@ -44,7 +44,7 @@ const Verify = () => {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[13px] font-normal tracking-[0.04em] [font-family:var(--font-ui)] transition-all ${
                 tab === t.id ? "bg-card text-primary shadow-soft" : "text-muted-foreground"
               }`}
             >
@@ -69,13 +69,13 @@ const Verify = () => {
                 <Camera className="w-10 h-10 text-muted-foreground" />
               )}
             </div>
-            <p className="font-semibold mb-1">{scanning ? "Analyzing packaging…" : "Upload product photo"}</p>
-            <p className="text-xs text-muted-foreground mb-5">Front + batch code visible for best results</p>
+            <p className="mb-1 text-[20px] font-normal tracking-[0.02em] text-[#1A1A2E] [font-family:var(--font-display)]">{scanning ? "Analyzing packaging…" : "Upload product photo"}</p>
+            <p className="mb-5 text-[12px] font-light tracking-[0.03em] text-[#7A7A8C] [font-family:var(--font-ui)]">Front + batch code visible for best results</p>
             <div className="grid grid-cols-2 gap-3">
-              <button onClick={() => setScanOpen(true)} disabled={scanning} className="flex items-center justify-center gap-2 py-3 rounded-xl bg-berry text-primary-foreground font-semibold text-sm shadow-glow">
+              <button onClick={() => setScanOpen(true)} disabled={scanning} className="flex items-center justify-center gap-2 py-3 rounded-xl bg-berry text-primary-foreground text-[14px] font-normal tracking-[0.05em] [font-family:var(--font-ui)] shadow-glow">
                 <Camera className="w-4 h-4" /> Camera
               </button>
-              <button onClick={runScan} disabled={scanning} className="flex items-center justify-center gap-2 py-3 rounded-xl bg-card border border-border font-semibold text-sm">
+              <button onClick={runScan} disabled={scanning} className="flex items-center justify-center gap-2 py-3 rounded-xl bg-card border border-border text-[14px] font-normal tracking-[0.05em] [font-family:var(--font-ui)]">
                 <Upload className="w-4 h-4" /> Gallery
               </button>
             </div>

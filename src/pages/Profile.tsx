@@ -41,10 +41,16 @@ const Profile = () => {
           <Settings className="w-4 h-4" />
         </button>
         <div className="flex flex-col items-center text-center">
-          <div className="w-20 h-20 rounded-full bg-berry text-primary-foreground flex items-center justify-center text-3xl font-display font-semibold shadow-glow">{initial}</div>
-          <h2 className="mt-4 text-xl font-display font-semibold">{name}</h2>
+          <div className="w-20 h-20 rounded-full bg-berry text-primary-foreground flex items-center justify-center text-3xl font-display font-semibold shadow-glow select-none [webkit-user-select:none] cursor-default">
+            <span className="select-none [webkit-user-select:none] cursor-default">{initial}</span>
+          </div>
+          <h2 className="mt-4 select-none pointer-events-none text-xl font-display font-semibold">{name}</h2>
           <p className="text-xs text-muted-foreground">{user?.email}</p>
-          <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card text-primary text-xs font-semibold shadow-soft">
+          <div
+            className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card text-primary text-xs font-semibold shadow-soft cursor-default select-none pointer-events-none outline-none"
+            tabIndex={-1}
+            style={{ WebkitUserSelect: "none" }}
+          >
             <ShieldCheck className="w-3 h-3" /> Trusted Reporter
           </div>
         </div>

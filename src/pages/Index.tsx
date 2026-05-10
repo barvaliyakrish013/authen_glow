@@ -25,13 +25,13 @@ const Home = () => {
     <MobileShell>
       <div className="bg-hero pb-8 pt-6 px-5 rounded-b-[2.5rem]">
         <div className="flex items-center justify-between mb-6">
-          <div>
+          <div className="select-none pointer-events-none">
             <p className="text-xs uppercase tracking-[0.2em] text-primary/70 font-semibold">AuthenGlow</p>
             <h1 className="text-2xl font-display font-semibold text-foreground">{name ? `Hey, ${name} ✨` : "Welcome ✨"}</h1>
           </div>
           {user && (
-            <Link to="/profile" className="w-11 h-11 rounded-full bg-berry text-primary-foreground flex items-center justify-center font-semibold shadow-glow">
-              {initial}
+            <Link to="/profile" className="w-11 h-11 rounded-full bg-berry text-primary-foreground flex items-center justify-center font-semibold shadow-glow select-none [webkit-user-select:none] cursor-default">
+              <span className="select-none [webkit-user-select:none] cursor-default">{initial}</span>
             </Link>
           )}
         </div>
@@ -85,8 +85,8 @@ const Home = () => {
             <ShieldCheck className="w-5 h-5 text-verdict-real" />
           </div>
           <div className="flex-1">
-            <p className="text-sm font-semibold">128,420 lipsticks verified</p>
-            <p className="text-xs text-muted-foreground">By India's most trusted beauty community</p>
+            <p className="text-[18px] font-light text-[#1A1A2E] tracking-[0.06em] [font-family:'Josefin Sans',sans-serif]">128,420 lipsticks verified</p>
+            <p className="mt-[3px] font-ui text-[11px] font-normal uppercase tracking-[0.07em] text-[#7A7A8C]">By India's most trusted beauty community</p>
           </div>
         </div>
       </div>
@@ -106,10 +106,10 @@ const Home = () => {
                 <img src={productImg} alt={p.name} loading="lazy" className="w-full h-full object-cover" width={800} height={800} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold truncate">{p.name}</p>
-                <p className="text-xs text-muted-foreground">{p.brand}</p>
+                <p className="truncate font-ui text-[15px] font-normal text-[#1A1A2E] tracking-[0.01em]">{p.name}</p>
+                <p className="mt-[2px] font-ui text-[12px] font-normal uppercase tracking-[0.06em] text-[#7A7A8C]">{p.brand}</p>
               </div>
-              <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${verdictChip(p.variant)}`}>{p.score}</span>
+              <span className={`font-display text-[16px] font-medium px-2.5 py-1 rounded-full ${verdictChip(p.variant)}`}>{p.score}</span>
               <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </Link>
           ))}
